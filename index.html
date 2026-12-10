@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost &amp; Found Detective — Intelligent Recovery Platform</title>
+  <meta name="description" content="Explainable lost and found item matching, Canvas colour analysis, rule-based verification, and recovery coordination." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <img src="assets/logo.svg" alt="Lost &amp; Found Detective logo" class="brand-logo" width="38" height="38" />
+        <div class="brand-text">
+          <span class="brand-name">Lost &amp; Found Detective</span>
+          <span class="brand-tag">Explainable Recovery Platform</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <button class="nav-link active" type="button" data-nav="home">Home</button>
+        <button class="nav-link" type="button" data-nav="report-lost">Report Lost</button>
+        <button class="nav-link" type="button" data-nav="report-found">Report Found</button>
+        <button class="nav-link" type="button" data-nav="matches">Matches</button>
+        <button class="nav-link" type="button" data-nav="claims">Claims</button>
+        <button class="nav-link" type="button" data-nav="agents">
+          Agents &amp; Alerts
+          <span class="nav-badge hidden" id="nav-notif-badge">0</span>
+        </button>
+        <button class="nav-link" type="button" data-nav="admin">Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content">
+    <!-- ==================== MODULE A: LANDING PAGE ==================== -->
+    <section id="section-home" class="app-section active" aria-labelledby="hero-heading">
+      <div class="hero-band">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="pill-badge">
+              <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              Explainable 100-Point Similarity Matching
+            </span>
+            <h1 id="hero-heading">Lost Something? Let Detective Find It.</h1>
+            <p class="hero-subtitle">
+              A lightweight, privacy-first Lost &amp; Found recovery platform. Compare uploaded photos using browser Canvas colour distribution, match descriptions, locations, and timestamps, and verify ownership safely through human-confirmed workflows.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" data-nav="report-lost">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                Report Lost Item
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" data-nav="report-found">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                Report Found Item
+              </button>
+              <button type="button" class="btn btn-outline-light btn-lg" id="hero-load-sample-btn">
+                Load Sample Data
+              </button>
+            </div>
+            <p class="storage-notice">
+              <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Browser-local IndexedDB storage: reports and images stay privately in this browser and do not sync across devices.
+            </p>
+          </div>
+
+          <div class="hero-panel">
+            <div class="hero-panel-header">
+              <span class="panel-dot"></span>
+              <span>Live Detective Scoring Preview</span>
+            </div>
+            <div class="score-preview-list">
+              <div class="score-preview-row">
+                <span>Category Match</span>
+                <span class="score-weight">20 pts</span>
+              </div>
+              <div class="score-preview-bar"><div style="width: 100%"></div></div>
+
+              <div class="score-preview-row">
+                <span>Description Keywords</span>
+                <span class="score-weight">25 pts</span>
+              </div>
+              <div class="score-preview-bar"><div style="width: 88%"></div></div>
+
+              <div class="score-preview-row">
+                <span>Canvas Image Colour</span>
+                <span class="score-weight">20 pts</span>
+              </div>
+              <div class="score-preview-bar"><div style="width: 90%"></div></div>
+
+              <div class="score-preview-row">
+                <span>Location Proximity / Name</span>
+                <span class="score-weight">20 pts</span>
+              </div>
+              <div class="score-preview-bar"><div style="width: 85%"></div></div>
+
+              <div class="score-preview-row">
+                <span>Date &amp; Time Window</span>
+                <span class="score-weight">15 pts</span>
+              </div>
+              <div class="score-preview-bar"><div style="width: 93%"></div></div>
+            </div>
+            <div class="hero-panel-footer">
+              <span>Transparent rules — zero black-box AI claims</span>
+              <button type="button" class="link-btn" data-nav="matches">Inspect Matches &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Statistics Section -->
+      <div class="container stats-band" aria-label="Live Platform Statistics">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-lost">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-value" id="home-stat-lost">0</div>
+            <div class="stat-label">Lost Reports</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-found">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-value" id="home-stat-found">0</div>
+            <div class="stat-label">Found Reports</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-match">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-value" id="home-stat-matches">0</div>
+            <div class="stat-label">Potential Matches (&ge;60)</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-recovered">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-value" id="home-stat-recovered">0</div>
+            <div class="stat-label">Items Recovered</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="container section-block">
+        <div class="section-heading-center">
+          <h2>How Lost &amp; Found Detective Works</h2>
+          <p>Four deterministic, explainable stages from report intake to verified handoff.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Submit Report &amp; Photo</h3>
+            <p>Log lost or found details with an optional image. Sensitive contact info and verification clues remain private.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Canvas &amp; Feature Scoring</h3>
+            <p>Browser Canvas extracts colour distributions while the Matching Agent scores category, keywords, location, and time.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Rule-Based Verification</h3>
+            <p>Claimants answer private questions about distinctive marks. Scores never grant automatic ownership.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>Human-Confirmed Recovery</h3>
+            <p>Once an authorised reviewer confirms the verification answers, the Recovery Coordinator guides safe handoff.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Feature Cards -->
+      <div class="container section-block">
+        <div class="section-heading-center">
+          <h2>Core Platform Capabilities</h2>
+          <p>Engineered for transparency, privacy, and zero external paid API dependencies.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+                <circle cx="13.5" cy="6.5" r=".5"></circle>
+                <circle cx="17.5" cy="10.5" r=".5"></circle>
+                <circle cx="8.5" cy="7.5" r=".5"></circle>
+                <circle cx="6.5" cy="12.5" r=".5"></circle>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+              </svg>
+            </div>
+            <h3>Browser Canvas Colour Analysis</h3>
+            <p>Extracts RGB colour distributions directly in the browser without uploading images to external AI servers.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>4-Agent Rule Orchestrator</h3>
+            <p>Coordinated Matching, Verification, Notification, and Recovery agents log every step transparently.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <h3>Honest Location Intelligence</h3>
+            <p>Calculates Haversine proximity when coordinates exist and falls back to location-name matching without inventing GPS data.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>Privacy-Protected Verification</h3>
+            <p>Contact details and private identifying clues stay masked publicly and require human review before release.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE B: REPORT LOST ITEM ==================== -->
+    <section id="section-report-lost" class="app-section" aria-labelledby="lost-heading">
+      <div class="container page-container">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow">Module B — Owner Intake</span>
+            <h1 id="lost-heading">Report a Lost Item</h1>
+            <p>Provide accurate details and a reference photo if available. Private characteristics and contact information are hidden from public listings.</p>
+          </div>
+        </div>
+
+        <div class="form-layout">
+          <form id="lost-form" class="card form-card" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="lost-name">Item Name <span class="req">*</span></label>
+                <input type="text" id="lost-name" name="name" required maxlength="100" placeholder="e.g., Black Smartphone" />
+              </div>
+
+              <div class="form-group">
+                <label for="lost-category">Category <span class="req">*</span></label>
+                <select id="lost-category" name="category" required>
+                  <option value="">Select category...</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Drinkware">Drinkware</option>
+                  <option value="ID &amp; Cards">ID &amp; Cards</option>
+                  <option value="Bags &amp; Accessories">Bags &amp; Accessories</option>
+                  <option value="Keys">Keys</option>
+                  <option value="Clothing">Clothing</option>
+                  <option value="Books &amp; Notes">Books &amp; Notes</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="lost-colour">Primary Colour <span class="req">*</span></label>
+                <select id="lost-colour" name="colour" required>
+                  <option value="">Select primary colour...</option>
+                  <option value="Black">Black</option>
+                  <option value="White">White</option>
+                  <option value="Gray">Gray / Silver</option>
+                  <option value="Blue">Blue</option>
+                  <option value="Navy">Navy</option>
+                  <option value="Red">Red</option>
+                  <option value="Green">Green</option>
+                  <option value="Yellow">Yellow / Gold</option>
+                  <option value="Brown">Brown</option>
+                  <option value="Orange">Orange</option>
+                  <option value="Purple">Purple</option>
+                  <option value="Multi">Multicolour</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="lost-location">Lost Location <span class="req">*</span></label>
+                <input type="text" id="lost-location" name="location" required maxlength="120" placeholder="e.g., College Library, 2nd Floor" />
+              </div>
+
+              <div class="form-group">
+                <label for="lost-date">Lost Date <span class="req">*</span></label>
+                <input type="date" id="lost-date" name="date" required />
+              </div>
+
+              <div class="form-group">
+                <label for="lost-time">Approximate Time <span class="req">*</span></label>
+                <input type="time" id="lost-time" name="time" required />
+              </div>
+
+              <div class="form-group">
+                <label for="lost-lat">Latitude (Optional)</label>
+                <input type="number" step="any" id="lost-lat" name="lat" placeholder="e.g., 12.9716" />
+              </div>
+
+              <div class="form-group">
+                <label for="lost-lng">Longitude (Optional)</label>
+                <input type="number" step="any" id="lost-lng" name="lng" placeholder="e.g., 77.5946" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="lost-description">Public Description <span class="req">*</span></label>
+              <textarea id="lost-description" name="description" rows="3" required maxlength="500" placeholder="Describe brand, size, material, or visible appearance (do not put private secrets here)."></textarea>
+            </div>
+
+            <div class="form-group private-field-box">
+              <label for="lost-distinctive">
+                Distinctive Characteristics (Private Verification Detail) <span class="req">*</span>
+                <span class="privacy-tag">Kept Private</span>
+              </label>
+              <textarea id="lost-distinctive" name="distinctive" rows="2" required maxlength="300" placeholder="e.g., Cracked top-right screen corner, blue astronomy sticker inside case, or initials engraved"></textarea>
+              <small class="field-hint">Never shown publicly. Used only during private ownership verification.</small>
+            </div>
+
+            <div class="form-group private-field-box">
+              <label for="lost-contact">
+                Owner Contact Information <span class="req">*</span>
+                <span class="privacy-tag">Kept Private</span>
+              </label>
+              <input type="text" id="lost-contact" name="contact" required maxlength="120" placeholder="Email or phone number (never displayed publicly)" />
+            </div>
+
+            <div class="form-group">
+              <label for="lost-image">Item Image Upload (JPG, PNG, WebP — max 2 MB)</label>
+              <input type="file" id="lost-image" name="image" accept="image/png,image/jpeg,image/webp" />
+              <div id="lost-image-preview-wrap" class="image-preview-wrap hidden">
+                <img id="lost-image-preview" alt="Lost item preview" />
+                <div class="colour-analysis-chip" id="lost-colour-chip"></div>
+              </div>
+            </div>
+
+            <div id="lost-form-error" class="form-error hidden" role="alert"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Submit Lost Report &amp; Scan Matches</button>
+              <button type="reset" class="btn btn-outline" id="lost-reset-btn">Clear Form</button>
+            </div>
+          </form>
+
+          <aside class="card side-info-card">
+            <h3>Privacy &amp; Matching Tips</h3>
+            <ul class="clean-list">
+              <li>Keep sensitive serial numbers or unique hidden marks inside the <strong>Distinctive Characteristics</strong> box.</li>
+              <li>Uploading a photo enables browser <strong>Canvas colour distribution</strong> comparison (20 points).</li>
+              <li>Leave Latitude/Longitude blank unless you know exact coordinates—Detective never fabricates GPS coordinates.</li>
+            </ul>
+            <div id="lost-submit-result" class="submission-banner hidden" role="status"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE C: REPORT FOUND ITEM ==================== -->
+    <section id="section-report-found" class="app-section" aria-labelledby="found-heading">
+      <div class="container page-container">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow">Module C — Finder Intake</span>
+            <h1 id="found-heading">Report a Found Item</h1>
+            <p>Log the item you found. Submitting automatically runs the 4-agent workflow to check for potential lost-item matches.</p>
+          </div>
+        </div>
+
+        <div class="form-layout">
+          <form id="found-form" class="card form-card" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="found-name">Found Item Name <span class="req">*</span></label>
+                <input type="text" id="found-name" name="name" required maxlength="100" placeholder="e.g., Black Smartphone" />
+              </div>
+
+              <div class="form-group">
+                <label for="found-category">Category <span class="req">*</span></label>
+                <select id="found-category" name="category" required>
+                  <option value="">Select category...</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Drinkware">Drinkware</option>
+                  <option value="ID &amp; Cards">ID &amp; Cards</option>
+                  <option value="Bags &amp; Accessories">Bags &amp; Accessories</option>
+                  <option value="Keys">Keys</option>
+                  <option value="Clothing">Clothing</option>
+                  <option value="Books &amp; Notes">Books &amp; Notes</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="found-colour">Primary Colour <span class="req">*</span></label>
+                <select id="found-colour" name="colour" required>
+                  <option value="">Select primary colour...</option>
+                  <option value="Black">Black</option>
+                  <option value="White">White</option>
+                  <option value="Gray">Gray / Silver</option>
+                  <option value="Blue">Blue</option>
+                  <option value="Navy">Navy</option>
+                  <option value="Red">Red</option>
+                  <option value="Green">Green</option>
+                  <option value="Yellow">Yellow / Gold</option>
+                  <option value="Brown">Brown</option>
+                  <option value="Orange">Orange</option>
+                  <option value="Purple">Purple</option>
+                  <option value="Multi">Multicolour</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="found-location">Found Location <span class="req">*</span></label>
+                <input type="text" id="found-location" name="location" required maxlength="120" placeholder="e.g., Near College Library Entrance" />
+              </div>
+
+              <div class="form-group">
+                <label for="found-date">Found Date <span class="req">*</span></label>
+                <input type="date" id="found-date" name="date" required />
+              </div>
+
+              <div class="form-group">
+                <label for="found-time">Approximate Time <span class="req">*</span></label>
+                <input type="time" id="found-time" name="time" required />
+              </div>
+
+              <div class="form-group">
+                <label for="found-lat">Latitude (Optional)</label>
+                <input type="number" step="any" id="found-lat" name="lat" placeholder="e.g., 12.9718" />
+              </div>
+
+              <div class="form-group">
+                <label for="found-lng">Longitude (Optional)</label>
+                <input type="number" step="any" id="found-lng" name="lng" placeholder="e.g., 77.5949" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="found-description">Public Description <span class="req">*</span></label>
+              <textarea id="found-description" name="description" rows="3" required maxlength="500" placeholder="General appearance visible to potential owners (keep secret verification details private below)."></textarea>
+            </div>
+
+            <div class="form-group private-field-box">
+              <label for="found-distinctive">
+                Private Verification Clue Observed by Finder <span class="req">*</span>
+                <span class="privacy-tag">Kept Private</span>
+              </label>
+              <textarea id="found-distinctive" name="distinctive" rows="2" required maxlength="300" placeholder="e.g., Lockscreen photo, sticker inside flap, or specific scratch location"></textarea>
+              <small class="field-hint">Never shown publicly. Reviewers compare claimant answers against this private clue.</small>
+            </div>
+
+            <div class="form-group private-field-box">
+              <label for="found-contact">
+                Finder Contact / Drop-off Desk <span class="req">*</span>
+                <span class="privacy-tag">Kept Private</span>
+              </label>
+              <input type="text" id="found-contact" name="contact" required maxlength="120" placeholder="Email, phone, or security desk reference (kept private)" />
+            </div>
+
+            <div class="form-group">
+              <label for="found-image">Item Image Upload (JPG, PNG, WebP — max 2 MB)</label>
+              <input type="file" id="found-image" name="image" accept="image/png,image/jpeg,image/webp" />
+              <div id="found-image-preview-wrap" class="image-preview-wrap hidden">
+                <img id="found-image-preview" alt="Found item preview" />
+                <div class="colour-analysis-chip" id="found-colour-chip"></div>
+              </div>
+            </div>
+
+            <div id="found-form-error" class="form-error hidden" role="alert"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Submit Found Report &amp; Trigger Matching</button>
+              <button type="reset" class="btn btn-outline" id="found-reset-btn">Clear Form</button>
+            </div>
+          </form>
+
+          <aside class="card side-info-card">
+            <h3>Safe Finder Protocol</h3>
+            <ul class="clean-list">
+              <li>Do <strong>not</strong> share full ID card numbers, lockscreen details, or secret marks in the public description.</li>
+              <li>Your contact details stay hidden until a claim is human-verified.</li>
+              <li>Submitting automatically notifies the Matching Agent and logs any strong or possible matches.</li>
+            </ul>
+            <div id="found-submit-result" class="submission-banner hidden" role="status"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE D & G: SMART MATCHING ENGINE & LOCATION INTELLIGENCE ==================== -->
+    <section id="section-matches" class="app-section" aria-labelledby="matches-heading">
+      <div class="container page-container">
+        <div class="page-header page-header-split">
+          <div>
+            <span class="eyebrow">Modules D &amp; G — Explainable Matching &amp; Location Intelligence</span>
+            <h1 id="matches-heading">Smart Matching Engine</h1>
+            <p>Transparent 100-point similarity analysis comparing lost and found reports. Scores indicate similarity, <strong>not confirmed identity or ownership</strong>.</p>
+          </div>
+          <div class="header-toolbar">
+            <button type="button" class="btn btn-primary" id="run-matching-btn">Run Matching Scan</button>
+            <button type="button" class="btn btn-outline" id="load-sample-btn">Load / Reset Sample Data</button>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="card filter-bar">
+          <div class="filter-group filter-grow">
+            <label for="match-search">Search Matches</label>
+            <input type="search" id="match-search" placeholder="Filter by item name, keyword, or location..." />
+          </div>
+          <div class="filter-group">
+            <label for="match-category-filter">Category</label>
+            <select id="match-category-filter">
+              <option value="ALL">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Drinkware">Drinkware</option>
+              <option value="ID &amp; Cards">ID &amp; Cards</option>
+              <option value="Bags &amp; Accessories">Bags &amp; Accessories</option>
+              <option value="Keys">Keys</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Books &amp; Notes">Books &amp; Notes</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="match-band-filter">Score Band</label>
+            <select id="match-band-filter">
+              <option value="ALL">All Pairs (0–100)</option>
+              <option value="POTENTIAL" selected>Potential Matches (&ge;60)</option>
+              <option value="STRONG">Strong Match (80–100)</option>
+              <option value="POSSIBLE">Possible Match (60–79)</option>
+              <option value="LOW">Low Similarity (&lt;60)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Score Legend -->
+        <div class="score-legend">
+          <span class="legend-item"><span class="dot dot-strong"></span> 80–100: Strong potential match</span>
+          <span class="legend-item"><span class="dot dot-possible"></span> 60–79: Possible match</span>
+          <span class="legend-item"><span class="dot dot-low"></span> Below 60: Low similarity</span>
+        </div>
+
+        <!-- Matches Container -->
+        <div id="matches-list" class="matches-list"></div>
+
+        <!-- Module G: Location Intelligence Comparison Summary -->
+        <div class="card location-intel-panel" aria-labelledby="loc-intel-heading">
+          <div class="panel-title-row">
+            <div>
+              <h2 id="loc-intel-heading">Location Intelligence Comparison</h2>
+              <p class="muted-text">Side-by-side comparison of reported lost vs found locations. Haversine proximity is calculated only when both reports include valid GPS coordinates; otherwise, location-name similarity is used without inventing coordinates.</p>
+            </div>
+          </div>
+          <div id="location-intel-list" class="location-intel-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE F: OWNERSHIP VERIFICATION & RECOVERY ==================== -->
+    <section id="section-claims" class="app-section" aria-labelledby="claims-heading">
+      <div class="container page-container">
+        <div class="page-header page-header-split">
+          <div>
+            <span class="eyebrow">Module F — Ownership Verification &amp; Recovery</span>
+            <h1 id="claims-heading">Claims &amp; Recovery Tracker</h1>
+            <p>Submit private verification answers against potential matches. Private answers are never displayed publicly, and items are never released automatically from similarity scores alone.</p>
+          </div>
+          <div class="header-toolbar">
+            <button type="button" class="btn btn-outline" data-nav="matches">Browse Matches to Claim</button>
+          </div>
+        </div>
+
+        <div id="claims-list" class="claims-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE E: AGENTIC WORKFLOW & NOTIFICATIONS ==================== -->
+    <section id="section-agents" class="app-section" aria-labelledby="agents-heading">
+      <div class="container page-container">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow">Module E — Deterministic Agent Orchestrator</span>
+            <h1 id="agents-heading">Agentic Workflow &amp; Notifications</h1>
+            <p>Four rule-based software agents coordinated by a central orchestrator. <strong>Notice:</strong> These are deterministic JavaScript rule engines, not external LLM or generative AI agents.</p>
+          </div>
+        </div>
+
+        <!-- 4 Agent Status Cards -->
+        <div class="agents-overview-grid" id="agents-overview-grid"></div>
+
+        <div class="agents-two-col">
+          <!-- Agent Activity Log -->
+          <div class="card">
+            <div class="card-header-row">
+              <h2>Agent Activity Panel</h2>
+              <span class="badge badge-info">Live Orchestrator Log</span>
+            </div>
+            <div id="agent-activity-list" class="activity-feed"></div>
+          </div>
+
+          <!-- Notification Center -->
+          <div class="card">
+            <div class="card-header-row">
+              <h2>Notification Center</h2>
+              <button type="button" class="btn btn-sm btn-outline" id="mark-all-read-btn">Mark All Read</button>
+            </div>
+            <div id="notifications-list" class="notifications-feed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE I: ADMIN DASHBOARD ==================== -->
+    <section id="section-admin" class="app-section" aria-labelledby="admin-heading">
+      <div class="container page-container">
+        <div class="page-header page-header-split">
+          <div>
+            <span class="eyebrow">Module I — Authorized Review Console</span>
+            <h1 id="admin-heading">Administrator Dashboard</h1>
+            <p>Review claims against private verification clues, confirm recoveries, and manage reports.</p>
+          </div>
+          <div class="header-toolbar" id="admin-auth-controls"></div>
+        </div>
+
+        <!-- Admin Gate Banner -->
+        <div id="admin-gate-banner" class="card admin-gate-card"></div>
+
+        <!-- Admin Content (hidden until authorized) -->
+        <div id="admin-dashboard-content" class="hidden">
+          <!-- KPI Metrics -->
+          <div class="admin-kpi-grid">
+            <div class="kpi-card"><span class="kpi-label">Total Lost Reports</span><strong class="kpi-val" id="adm-lost">0</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Total Found Reports</span><strong class="kpi-val" id="adm-found">0</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Potential Matches (&ge;60)</span><strong class="kpi-val" id="adm-matches">0</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Pending Claims</span><strong class="kpi-val" id="adm-pending">0</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Verified Claims</span><strong class="kpi-val" id="adm-verified">0</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Recovered Items</span><strong class="kpi-val" id="adm-recovered">0</strong></div>
+          </div>
+
+          <!-- Claim Verification Queue -->
+          <div class="card admin-section-card">
+            <div class="card-header-row">
+              <h2>Ownership Verification Queue (Private Review)</h2>
+              <span class="privacy-tag">Authorized Reviewer Only</span>
+            </div>
+            <div id="admin-claims-queue" class="admin-claims-queue"></div>
+          </div>
+
+          <!-- Report Management -->
+          <div class="card admin-section-card">
+            <div class="card-header-row">
+              <h2>Report Management</h2>
+              <div class="header-toolbar">
+                <button type="button" class="btn btn-sm btn-outline" id="admin-sample-btn">Load / Reset Sample Data</button>
+                <button type="button" class="btn btn-sm btn-danger-outline" id="admin-clear-btn">Clear All Local Data</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Item</th>
+                    <th>Category</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-reports-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Activity & Agent Logs -->
+          <div class="card admin-section-card">
+            <div class="card-header-row">
+              <h2>Recent Orchestrator &amp; System Activity</h2>
+            </div>
+            <div id="admin-recent-activity" class="activity-feed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== OWNERSHIP CLAIM MODAL ==================== -->
+  <div id="claim-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="claim-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Module F — Private Verification</span>
+          <h2 id="claim-modal-title">Initiate Ownership Claim</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="claim-modal-close" aria-label="Close claim dialog">&times;</button>
+      </div>
+      <div id="claim-modal-summary" class="claim-modal-summary"></div>
+      <form id="claim-form" novalidate>
+        <input type="hidden" id="claim-lost-id" />
+        <input type="hidden" id="claim-found-id" />
+        <input type="hidden" id="claim-score" />
+
+        <div class="form-group">
+          <label for="claim-name">Your Full Name <span class="req">*</span></label>
+          <input type="text" id="claim-name" required maxlength="100" placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="claim-contact">Your Contact Info (Private) <span class="req">*</span></label>
+          <input type="text" id="claim-contact" required maxlength="120" placeholder="Email or phone number for verified handoff" />
+        </div>
+        <div class="form-group private-field-box">
+          <label for="claim-answer-marks">
+            1. Describe unique marks, scratches, stickers, or contents inside the item <span class="req">*</span>
+            <span class="privacy-tag">Kept Private</span>
+          </label>
+          <textarea id="claim-answer-marks" rows="2" required maxlength="300" placeholder="Provide details only the true owner would know"></textarea>
+        </div>
+        <div class="form-group private-field-box">
+          <label for="claim-answer-context">
+            2. Where exactly and around what time did you last have it? <span class="req">*</span>
+            <span class="privacy-tag">Kept Private</span>
+          </label>
+          <textarea id="claim-answer-context" rows="2" required maxlength="300" placeholder="Specific desk, shelf, route, or time context"></textarea>
+        </div>
+
+        <div id="claim-form-error" class="form-error hidden" role="alert"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Submit Verification Claim</button>
+          <button type="button" class="btn btn-outline" id="claim-modal-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODULE H: RULE-BASED RECOVERY ASSISTANT ==================== -->
+  <div class="assistant-widget" id="assistant-widget">
+    <button type="button" class="assistant-fab" id="assistant-toggle-btn" aria-expanded="false" aria-controls="assistant-drawer">
+      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>Recovery Assistant</span>
+    </button>
+
+    <aside class="assistant-drawer hidden" id="assistant-drawer" aria-label="Rule-Based Recovery Assistant">
+      <div class="assistant-header">
+        <div>
+          <h3>Recovery Assistant</h3>
+          <small>Built-in Rule-Based Guide (Not an external AI)</small>
+        </div>
+        <button type="button" class="icon-close-btn" id="assistant-close-btn" aria-label="Close Recovery Assistant">&times;</button>
+      </div>
+      <div class="assistant-messages" id="assistant-messages"></div>
+      <div class="assistant-chips" id="assistant-chips">
+        <button type="button" class="chip-btn" data-topic="report-lost">Report Lost</button>
+        <button type="button" class="chip-btn" data-topic="report-found">Report Found</button>
+        <button type="button" class="chip-btn" data-topic="check-matches">Check Matches</button>
+        <button type="button" class="chip-btn" data-topic="claim-item">Claim Item</button>
+        <button type="button" class="chip-btn" data-topic="verification">Verification</button>
+        <button type="button" class="chip-btn" data-topic="recovery">Recovery Steps</button>
+      </div>
+      <form class="assistant-input-row" id="assistant-form">
+        <input type="text" id="assistant-input" placeholder="Ask how to report, match, verify, or recover..." aria-label="Ask the recovery assistant" />
+        <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Lost &amp; Found Detective</strong> — Lightweight Explainable Recovery Platform.
+        <p class="footer-note">Uses browser IndexedDB for local reports/images and deterministic JavaScript rules. No paid AI APIs or cross-device sync.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" data-nav="home">Home</button>
+        <button type="button" class="link-btn" data-nav="matches">Matches</button>
+        <button type="button" class="link-btn" data-nav="agents">Agents</button>
+        <button type="button" class="link-btn" data-nav="admin">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts in dependency order -->
+  <script src="database.js"></script>
+  <script src="matching.js"></script>
+  <script src="agents.js"></script>
+  <script src="assistant.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
